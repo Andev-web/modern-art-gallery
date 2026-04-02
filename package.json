@@ -1,0 +1,11 @@
+{
+  "name": "modern-art-gallery-static",
+  "private": true,
+  "scripts": {
+    "build:css": "sass styles.scss styles.css --style=expanded",
+    "watch:css": "sass --watch styles.scss styles.css --style=expanded"
+  },
+  "devDependencies": {
+    "sass": "^1.93.2"
+  }
+}
