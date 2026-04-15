@@ -36,6 +36,11 @@ h3 {
   width: min(69.375rem, 100% - 5rem);
   margin-inline: auto;
 }
+@media (max-width: 60rem) {
+  .container {
+    width: min(69.375rem, 100% - 3rem);
+  }
+}
 @media (max-width: 33.75rem) {
   .container {
     width: min(69.375rem, 100% - 2rem);
@@ -83,6 +88,17 @@ h3 {
   height: 1.5rem;
 }
 
+@media (max-width: 23rem) {
+  .button__label {
+    min-height: 4rem;
+    padding: 1.25rem 1.25rem;
+    font-size: 1rem;
+    letter-spacing: 0.18rem;
+  }
+  .button__icon {
+    width: 3rem;
+  }
+}
 .hero {
   padding-bottom: 11.25rem;
 }
@@ -201,6 +217,45 @@ h3 {
     line-height: 1.75rem;
   }
 }
+@media (max-width: 43.75rem) {
+  .hero {
+    padding-bottom: 6rem;
+  }
+  .hero__layout {
+    display: block;
+    max-width: none;
+  }
+  .hero__image {
+    min-height: 18rem;
+  }
+  .hero__content {
+    width: min(100% - 2rem, 28rem);
+    margin-inline: auto;
+    padding: 2.5rem 0 0;
+  }
+  .hero__title {
+    font-family: "Big Shoulders Display", sans-serif;
+    font-size: 4.5rem;
+    line-height: 4.125rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    position: static;
+    display: block;
+    width: auto;
+    margin-bottom: 2rem;
+    color: #151515;
+    mix-blend-mode: normal;
+  }
+  .hero__title-line {
+    display: block;
+  }
+  .hero__copy {
+    gap: 2rem;
+  }
+  .hero__copy p {
+    max-width: none;
+  }
+}
 @media (max-width: 33.75rem) {
   .hero {
     padding-bottom: 7.5rem;
@@ -212,7 +267,7 @@ h3 {
     min-height: 15rem;
   }
   .hero__content {
-    max-width: 20rem;
+    width: min(100% - 2rem, 20rem);
     margin-inline: auto;
     padding: 2rem 0 0;
   }
@@ -253,6 +308,25 @@ h3 {
     max-width: none;
     font-size: 1.125rem;
     line-height: 1.75rem;
+  }
+}
+@media (max-width: 23rem) {
+  .hero__title {
+    font-family: "Big Shoulders Display", sans-serif;
+    font-size: 2.75rem;
+    line-height: 2.625rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    display: block;
+  }
+  .hero__title-line, .hero__title-line:last-child {
+    display: block;
+  }
+  .hero__word {
+    display: block;
+    padding: 0;
+    background: transparent;
+    color: #151515;
   }
 }
 
@@ -405,12 +479,20 @@ h3 {
     padding: 3.5rem 0;
   }
   .site-footer__inner {
-    gap: 3rem;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 2rem;
   }
   .site-footer__text {
-    max-width: 17.5625rem;
+    max-width: none;
     font-size: 1rem;
     line-height: 1.625rem;
+  }
+}
+@media (max-width: 43.75rem) {
+  .site-footer__inner {
+    grid-template-columns: 1fr;
+    gap: 2rem;
   }
 }
 @media (max-width: 33.75rem) {

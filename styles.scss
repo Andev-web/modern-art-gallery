@@ -4,7 +4,9 @@ $gray: #444444;
 $sand: #d5966c;
 $container: 69.375rem;
 $tablet: 60rem;
+$small-tablet: 43.75rem;
 $mobile: 33.75rem;
+$small-mobile: 23rem;
 
 @mixin respond($breakpoint) {
   @media (max-width: $breakpoint) {
@@ -58,6 +60,10 @@ h3 {
   width: min($container, calc(100% - 5rem));
   margin-inline: auto;
 
+  @include respond($tablet) {
+    width: min($container, calc(100% - 3rem));
+  }
+
   @include respond($mobile) {
     width: min($container, calc(100% - 2rem));
   }
@@ -109,6 +115,21 @@ h3 {
     }
   }
 
+}
+
+@include respond($small-mobile) {
+  .button {
+    &__label {
+      min-height: 4rem;
+      padding: 1.25rem 1.25rem;
+      font-size: 1rem;
+      letter-spacing: 0.18rem;
+    }
+
+    &__icon {
+      width: 3rem;
+    }
+  }
 }
 
 .hero {
@@ -244,6 +265,48 @@ h3 {
     }
   }
 
+  @include respond($small-tablet) {
+    padding-bottom: 6rem;
+
+    &__layout {
+      display: block;
+      max-width: none;
+    }
+
+    &__image {
+      min-height: 18rem;
+    }
+
+    &__content {
+      width: min(calc(100% - 2rem), 28rem);
+      margin-inline: auto;
+      padding: 2.5rem 0 0;
+    }
+
+    &__title {
+      @include heading(4.5rem, 4.125rem);
+
+      position: static;
+      display: block;
+      width: auto;
+      margin-bottom: 2rem;
+      color: $black;
+      mix-blend-mode: normal;
+    }
+
+    &__title-line {
+      display: block;
+    }
+
+    &__copy {
+      gap: 2rem;
+
+      p {
+        max-width: none;
+      }
+    }
+  }
+
   @include respond($mobile) {
     padding-bottom: 7.5rem;
 
@@ -256,7 +319,7 @@ h3 {
     }
 
     &__content {
-      max-width: 20rem;
+      width: min(calc(100% - 2rem), 20rem);
       margin-inline: auto;
       padding: 2rem 0 0;
     }
@@ -301,6 +364,26 @@ h3 {
         font-size: 1.125rem;
         line-height: 1.75rem;
       }
+    }
+  }
+
+  @include respond($small-mobile) {
+    &__title {
+      @include heading(2.75rem, 2.625rem);
+
+      display: block;
+    }
+
+    &__title-line,
+    &__title-line:last-child {
+      display: block;
+    }
+
+    &__word {
+      display: block;
+      padding: 0;
+      background: transparent;
+      color: $black;
     }
   }
 }
@@ -481,13 +564,22 @@ h3 {
     padding: 3.5rem 0;
 
     &__inner {
-      gap: 3rem;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 2rem;
     }
 
     &__text {
-      max-width: 17.5625rem;
+      max-width: none;
       font-size: 1rem;
       line-height: 1.625rem;
+    }
+  }
+
+  @include respond($small-tablet) {
+    &__inner {
+      grid-template-columns: 1fr;
+      gap: 2rem;
     }
   }
 
