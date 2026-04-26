@@ -319,7 +319,7 @@ h3 {
     }
 
     &__content {
-      width: min(calc(100% - 2rem), 20rem);
+      width: min(calc(100% - 2rem), 28rem);
       margin-inline: auto;
       padding: 2rem 0 0;
     }
@@ -327,32 +327,24 @@ h3 {
     &__title {
       @include heading(3.75rem, 3.4375rem);
 
-      display: grid;
-      justify-items: start;
-      gap: 0.375rem;
+      display: block;
       margin-bottom: 2rem;
       mix-blend-mode: normal;
     }
 
     &__title-line {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.375rem;
+      display: block;
     }
 
     &__word {
-      display: inline-flex;
-      padding: 0 0.375rem;
-      line-height: 1;
+      display: inline;
+      padding: 0;
+      line-height: inherit;
     }
 
-    &__word--dark {
-      background: $black;
-      color: $white;
-    }
-
+    &__word--dark,
     &__word--light {
-      background: $white;
+      background: transparent;
       color: $black;
     }
 
@@ -370,20 +362,6 @@ h3 {
   @include respond($small-mobile) {
     &__title {
       @include heading(2.75rem, 2.625rem);
-
-      display: block;
-    }
-
-    &__title-line,
-    &__title-line:last-child {
-      display: block;
-    }
-
-    &__word {
-      display: block;
-      padding: 0;
-      background: transparent;
-      color: $black;
     }
   }
 }
@@ -578,7 +556,9 @@ h3 {
 
   @include respond($small-tablet) {
     &__inner {
-      grid-template-columns: 1fr;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
       gap: 2rem;
     }
   }
@@ -587,8 +567,7 @@ h3 {
     padding: 3rem 0;
 
     &__inner {
-      width: min($container, calc(100% - 4rem));
-      flex-direction: column;
+      width: min($container, calc(100% - 2rem));
       gap: 2.375rem;
     }
 
